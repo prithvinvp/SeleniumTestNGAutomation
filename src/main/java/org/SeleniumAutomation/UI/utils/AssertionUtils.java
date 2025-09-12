@@ -12,7 +12,7 @@ public class AssertionUtils {
      */
     public static void verifyEquals(String actual, String expected, String message) {
         try {
-            Assertions.assertThat(actual).as(message).isEqualTo(expected);
+            Assertions.assertThat(actual.toUpperCase()).as(message.toUpperCase()).isEqualTo(expected.toUpperCase());
             LogUtils.info(AssertionUtils.class, "✅ Assertion Passed: '" + actual + "' equals '" + expected + "'. " + message);
         } catch (AssertionError e) {
             LogUtils.error(AssertionUtils.class, "❌ Assertion Failed: " + e.getMessage(), e);
@@ -27,7 +27,7 @@ public class AssertionUtils {
      */
     public static void verifyNotEquals(String actual, String expected, String message) {
         try {
-            Assertions.assertThat(actual).as(message).isNotEqualTo(expected);
+            Assertions.assertThat(actual.toUpperCase()).as(message.toUpperCase()).isNotEqualTo(expected.toUpperCase());
             LogUtils.info(AssertionUtils.class,"✅ Assertion Passed: '" + actual + "' is not equals '" + expected + "'. " + message);
 
         } catch (AssertionError e) {

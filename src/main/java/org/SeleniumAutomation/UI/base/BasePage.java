@@ -5,6 +5,7 @@ import org.SeleniumAutomation.UI.utils.LogUtils;
 import org.SeleniumAutomation.UI.utils.WaitUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.Select;
 
 public class BasePage {
     protected WebDriver driver;
@@ -14,6 +15,19 @@ public class BasePage {
         PageFactory.initElements(driver, this);
     }
 
+    /**
+     * method to find the web element
+     * @param locator - locator of the element to be found
+     * @return - returns the web element
+     */
+    protected WebElement findElement(By locator) {
+        try{
+            return driver.findElement(locator);
+        } catch (Exception e) {
+            LogUtils.error(BasePage.class,"Unable to find the element", e);
+            return null;
+        }
+    }
     /**
      * method to click on the web element
      * @param element - web element details
@@ -79,5 +93,26 @@ public class BasePage {
      */
     protected boolean isElementVisible(WebElement element, String elementName) {
         return WaitUtils.waitForElementToBeVisible(driver, element) != null;
+    }
+
+    /**
+     * method to select the dropdown by visible text
+     * @param element - element to be located
+     * @param text - text to be selected
+     * @param elementName - name of the element
+     */
+    protected void selectByVisibleText(WebElement element, String text, String elementName) {
+        try{
+            WebElement visibleElement = WaitUtils.waitForElementToBeVisible(driver, element);
+
+            if (visibleElement != null) {
+                Select select = new Select(visibleElement);
+                select.selectByVisibleText(text);
+                LogUtils.info(BasePage.class,"Selected text into " + elementName + ": " + text);
+            }
+
+        }catch(TimeoutException | NoSuchElementException | StaleElementReferenceException | FrameworkException e){
+            LogUtils.error( BasePage.class,"Failed to enter text into " + elementName + " as element was not visible", e);
+        }
     }
 }

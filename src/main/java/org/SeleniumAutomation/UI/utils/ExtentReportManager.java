@@ -38,13 +38,11 @@ public class ExtentReportManager {
      * Creates a new test entry in the report.
      * This method should be called at the beginning of each test method.
      * @param testName The name of the test to be displayed in the report.
-     * @return The created ExtentTest instance.
      */
-    public static ExtentTest createTest(String testName) {
+    public static void createTest(String testName) {
         ExtentTest newTest = extent.createTest(testName);
         test.set(newTest);
         LogUtils.info( ExtentReportManager.class,"Created new Extent Test: " + testName);
-        return newTest;
     }
 
     /**
@@ -88,10 +86,10 @@ public class ExtentReportManager {
      * Takes a screenshot and attaches it to the current test report.
      * @param driver The WebDriver instance.
      */
-    public static void takeAndAttachScreenshot(WebDriver driver) {
+    public static void takeAndAttachScreenshot(WebDriver driver, String fileName) {
         try {
             String base64Screenshot = "data:image/png;base64," + ((TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
-            test.get().addScreenCaptureFromBase64String(base64Screenshot);
+            test.get().addScreenCaptureFromBase64String(base64Screenshot, fileName);
             log.info("Attached screenshot to report.");
         } catch (Exception e) {
             LogUtils.error(ExtentReportManager.class, "Failed to take or attach screenshot.", e);

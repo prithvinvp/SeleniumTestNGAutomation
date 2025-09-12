@@ -1,6 +1,6 @@
 package org.SeleniumAutomation.UI.base;
 
-import org.SeleniumAutomation.UI.config.ConfigReader;
+import org.SeleniumAutomation.UI.configs.ConfigReader;
 import org.SeleniumAutomation.UI.driver.DriverFactory;
 import org.SeleniumAutomation.UI.driver.DriverManager;
 import org.SeleniumAutomation.UI.utils.ExtentReportManager;

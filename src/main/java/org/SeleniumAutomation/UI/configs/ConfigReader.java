@@ -1,4 +1,4 @@
-package org.SeleniumAutomation.UI.config;
+package org.SeleniumAutomation.UI.configs;
 
 import org.SeleniumAutomation.UI.utils.LogUtils;
 import java.io.FileInputStream;

@@ -1,6 +1,6 @@
 package org.SeleniumAutomation.UI.utils;
 
-import org.SeleniumAutomation.UI.config.ConfigReader;
+import org.SeleniumAutomation.UI.configs.ConfigReader;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
